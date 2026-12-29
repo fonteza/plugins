@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "fonteza",
   "displayName": "Fonteza",
-  "version": "0.3.18",
-  "description": "Consulte CNPJs, pesquise empresas, encontre obras de construção, analise setores por CNAE e veja a frota de veículos por estado ou município no Brasil.",
+  "version": "0.3.19",
+  "description": "Consulte CNPJs, pesquise empresas, encontre obras de construção, analise setores por CNAE e veja contratações, salários e a frota de veículos por estado ou município no Brasil.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Confira a situação cadastral do CNPJ 00.000.000/0001-91 e cite a fonte.",
@@ -25,6 +25,7 @@
     "senatran",
     "frota",
     "obras",
+    "empregos",
     "dados-publicos",
     "mcp"
   ]

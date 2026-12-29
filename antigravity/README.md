@@ -7,6 +7,7 @@ Com ele, o agente consulta dados públicos oficiais do Brasil:
 - cadastro de empresas da Receita Federal: CNPJ, município, atividade, porte, situação, telefone e e-mail;
 - obras de construção registradas por empresas no Cadastro Nacional de Obras, com a empresa responsável;
 - números de mercado de um setor num estado: empresas ativas, aberturas e encerramentos;
+- contratações, desligamentos e salário médio de contratação, segundo o Novo Caged;
 - frota de veículos registrada na Senatran, no Brasil, numa UF ou num município.
 
 ## Instalação
@@ -36,6 +37,7 @@ Para atualizar, rode o mesmo comando de instalação.
 | `consultar_cnpj` | Situação cadastral e dados da empresa. |
 | `consultar_mercado` | Números de mercado de um setor num estado. |
 | `consultar_obras` | Obras de construção de empresas por lugar, tipo e data, com telefone e e-mail da empresa responsável. |
+| `consultar_empregos` | Contratações, desligamentos e salário médio de contratação por setor e lugar. |
 | `consultar_frota_senatran` | Frota de veículos por tipo, no Brasil, numa UF ou num município. |
 
 ## Dados e privacidade

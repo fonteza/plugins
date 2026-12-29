@@ -21,6 +21,7 @@ teste ou com um plano ativo. [Guia de conexão](https://fonteza.com.br/docs/agen
 - **Busca de empresas.** “Encontre até cinco empresas com ‘Banco do Brasil’ no nome no Distrito Federal. Mostre apenas razão social, CNPJ e município. Cite a fonte.”
 - **Números de mercado.** “Quantos estabelecimentos do CNAE 5611-2/01 estão ativos no Paraná? Informe a fonte e o mês de referência.”
 - **Frota de veículos.** “Quantos veículos estão registrados na frota da Senatran em São Paulo? Informe a fonte e o mês de referência.”
+- **Empregos.** “Quantas pessoas os restaurantes de Curitiba contrataram nos últimos 12 meses, e com que salário médio?”
 - **Obras de construção.** “Encontre prédios residenciais em construção em Curitiba e mostre a construtora de cada um.”
 
 ## Dados e privacidade

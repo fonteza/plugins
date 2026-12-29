@@ -1,6 +1,6 @@
 ---
 name: fonteza
-description: Consulta dados públicos oficiais do Brasil pelo MCP da Fonteza, incluindo cadastro de empresas da Receita Federal, obras de construção registradas por empresas, números de mercado por setor e estado e a frota de veículos da Senatran. Use quando a tarefa pedir dados de empresas brasileiras, CNPJs, CNAEs, obras e construtoras, o tamanho de um setor ou a frota de veículos de um estado ou município.
+description: Consulta dados públicos oficiais do Brasil pelo MCP da Fonteza, incluindo cadastro de empresas da Receita Federal, obras de construção registradas por empresas, números de mercado por setor e estado, contratações e salários e a frota de veículos da Senatran. Use quando a tarefa pedir dados de empresas brasileiras, CNPJs, CNAEs, obras e construtoras, o tamanho de um setor, contratações e salários de um setor ou a frota de veículos de um estado ou município.
 ---
 
 # Fonteza
@@ -18,6 +18,7 @@ Se alguma resposta trouxer `meta.aviso`, como manutenção ou carga em andamento
 | `consultar_cnpj` | Situação cadastral e dados da empresa, com telefone e e-mail. | `cnpj` |
 | `consultar_mercado` | Quantas empresas de um setor existem, abrem e encerram num estado. | `uf` e exatamente um de `cnae`, `categoria` ou `grupo`; `municipio`, `perfil`, `faixa_capital`, `agrupar_por` (municipio, cnae ou faixa_capital) |
 | `consultar_obras` | Obras de construção de empresas (Cadastro Nacional de Obras), da mais nova à mais antiga, com telefone e e-mail da empresa responsável. | `uf` ou `cnpj`; `municipio` (envie também `uf`), `tipo`, `categoria`, `qualificacao`, `situacao` (sem ela, só as ativas), `registrada_de`, `registrada_ate` (YYYY-MM-DD), `area_min`; `limit` (até 50), `offset` |
+| `consultar_empregos` | Admissões, desligamentos e salário médio de contratação com carteira assinada (Novo Caged), nos últimos 12 meses e mês a mês. | `uf`; `municipio`, `cnae` (até 10 códigos de 7 dígitos, somados) |
 | `consultar_frota_senatran` | Frota de veículos da Senatran: total e contagens por tipo. Sem filtro, consulta o Brasil. Os totais do Brasil e das UFs incluem veículos sem município informado. | `uf`; `municipio` (código IBGE de 7 dígitos, ou o nome usado pela Senatran junto com `uf`) |
 
 Quando o usuário descrever o setor em palavras ("barbearias"), chame `consultar_atividades` primeiro e envie os `codigos` em `cnae`.
@@ -41,6 +42,12 @@ Quando o pedido depender de uma versão anterior, como comparar endereços entre
 Para prédios residenciais em construção, use `tipo=residencial_multifamiliar` e `categoria=obra_nova`. Uma obra `ativa` não foi encerrada no cadastro, mas pode já ter terminado. Cite a data do arquivo, em `meta.data_arquivo`.
 
 Obras de pessoas físicas não entram. Casas e obras sem tipo declarado vêm sem rua, número e CEP, por privacidade: não tente descobrir o endereço.
+
+## Empregos: compare o mesmo mês
+
+As contratações variam com a época do ano, e dezembro costuma ter saldo negativo. Para dizer se um setor cresceu, compare o último mês de `meses` com o primeiro, que é o mesmo mês do ano anterior, ou use os totais de 12 meses. `saldo` é o número de empregos criados, não o de empregados.
+
+O Novo Caged não diz quem contratou: para listar empresas do setor, use `consultar_empresas`. `salario_medio_admissao` é a média na contratação e vem `null` quando o lugar ou uma das atividades tem menos de 10 salários. Cite o Ministério do Trabalho e Emprego e o mês em `meta.competencia`.
 
 ## Alterações cadastrais
 
